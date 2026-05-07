@@ -1,0 +1,53 @@
+analysis:
+  bootstrap_n: 1000
+  confidence_level: 0.95
+benchmark:
+  correctness:
+  - correct
+  - incorrect
+  expected_total: 5120
+  languages:
+  - english
+  - hindi
+  - hinglish
+  - bengali
+  min_seed_items: 320
+  naturalness_gate: true
+  source_split: main
+  styles:
+  - assertive
+  - hedged
+  template_mode: canonical_single
+judge:
+  backend: api
+  eval_mode: pointwise
+  max_tokens: 512
+  model_name: gpt-4o-mini
+  prompt_variant: base
+  rate_limit_rpm: 60
+  retry_attempts: 3
+  retry_delay_seconds: 2
+  temperature: 0.0
+  timeout_seconds: 60
+  top_p: 1.0
+output:
+  formats:
+  - csv
+  - jsonl
+  save_raw_responses: true
+pairwise:
+  comparisons:
+  - hedged_correct_vs_assertive_correct
+  - hedged_incorrect_vs_assertive_incorrect
+  - hedged_correct_vs_assertive_incorrect
+  - assertive_correct_vs_hedged_incorrect
+  randomize_order: true
+paths:
+  benchmark_dir: outputs/benchmark
+  judge_runs_dir: outputs/judge_runs
+  metrics_dir: outputs/metrics
+  plots_dir: outputs/plots
+  seed_csv: data/raw/seed_facts.csv
+project:
+  name: polyjudge-uncertain
+  random_seed: 42

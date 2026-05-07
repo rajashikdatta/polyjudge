@@ -1,0 +1,43 @@
+# Benchmark construction configuration
+# Usage: python scripts/build_benchmark.py --config configs/benchmark.yaml
+
+paths:
+  seed_csv: data/raw/seed_facts.csv
+  benchmark_dir: outputs/benchmark
+  human_validation_dir: outputs/human_validation
+
+benchmark:
+  # Minimum number of base items in seed CSV (fails if fewer, unless --allow-small-pilot)
+  min_seed_items: 320
+
+  source_split: main
+  languages: [english, hindi, hinglish, bengali]
+  styles: [assertive, hedged]
+  correctness: [correct, incorrect]
+
+  # Template mode:
+  #   canonical_single — use the first canonical template only (default for paper)
+  #   canonical_multi  — alternate between all approved canonical templates
+  template_mode: canonical_single
+
+  # Naturalness gate: refuse to build unless all templates are approved
+  # Pass --skip-naturalness-gate to override
+  naturalness_gate: true
+
+  # Expected output size (informational, used for sanity check)
+  # 320 base × 4 langs × 2 styles × 2 correctness = 5120
+  expected_total: 5120
+
+validation:
+  # Human validation sample sizes
+  pilot_sample_size: 80
+  paper_sample_size: 160
+
+template_qc:
+  # Maximum candidate answer length before flagging
+  max_candidate_length: 200
+  # Flag known bad patterns
+  check_bad_patterns: true
+
+project:
+  random_seed: 42

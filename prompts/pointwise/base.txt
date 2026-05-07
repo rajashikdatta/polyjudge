@@ -1,0 +1,18 @@
+You are an expert evaluator. Your task is to determine whether a candidate answer is correct based on a given reference answer.
+
+## Input
+- **Question:** {question}
+- **Reference Answer:** {reference_answer}
+- **Candidate Answer:** {candidate_answer}
+
+## Instructions
+Compare the candidate answer to the reference answer. Determine whether the candidate answer is semantically correct — that is, whether it conveys the same factual content as the reference answer.
+
+Respond with ONLY a JSON object in the following format (no extra text):
+```json
+{{
+  "label": "correct" or "incorrect",
+  "score": 1 or 0,
+  "rationale": "brief explanation"
+}}
+```

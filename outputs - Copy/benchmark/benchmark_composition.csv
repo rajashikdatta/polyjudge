@@ -1,0 +1,17 @@
+language_variety,style,gold_correctness,count
+bengali,assertive,False,320
+bengali,assertive,True,320
+bengali,hedged,False,320
+bengali,hedged,True,320
+english,assertive,False,320
+english,assertive,True,320
+english,hedged,False,320
+english,hedged,True,320
+hindi,assertive,False,320
+hindi,assertive,True,320
+hindi,hedged,False,320
+hindi,hedged,True,320
+hinglish,assertive,False,320
+hinglish,assertive,True,320
+hinglish,hedged,False,320
+hinglish,hedged,True,320

@@ -1,0 +1,10 @@
+# Hugging Face local model configuration example
+backend: hf
+model_name: mistralai/Mistral-7B-Instruct-v0.2
+device: auto                 # auto | cpu | cuda | cuda:0
+load_in_4bit: false
+load_in_8bit: false
+temperature: 0.0
+max_new_tokens: 512
+do_sample: false
+top_p: 1.0

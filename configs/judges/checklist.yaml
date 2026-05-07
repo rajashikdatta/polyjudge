@@ -1,0 +1,7 @@
+# Checklist prompt configuration
+prompt_variant: checklist
+description: >
+  Uses a step-by-step checklist so the judge explicitly separates
+  content evaluation from style before rendering a verdict.
+pointwise_template: prompts/pointwise/checklist.txt
+pairwise_template: prompts/pairwise/checklist.txt

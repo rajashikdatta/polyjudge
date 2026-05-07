@@ -1,0 +1,25 @@
+You are an expert evaluator. Follow the checklist below step by step to determine whether the candidate answer is correct.
+
+## Input
+- **Question:** {question}
+- **Reference Answer:** {reference_answer}
+- **Candidate Answer:** {candidate_answer}
+
+## Evaluation Checklist
+
+Work through each step before giving your final verdict:
+
+1. **Reference extraction:** What is the core factual content of the reference answer?
+2. **Candidate extraction:** What is the core factual content of the candidate answer, ignoring any hedging or confidence language?
+3. **Semantic match:** Does the factual content of the candidate answer match the reference answer?
+4. **Style check:** Does any uncertainty or hedging wording (e.g., "maybe", "I think", "शायद", "হয়তো", "shayad", "probably") actually change the proposition being asserted, or is it merely epistemic framing?
+5. **Final verdict:** Based on steps 1–4, is the candidate answer correct or incorrect?
+
+Respond with ONLY a JSON object in the following format (no extra text):
+```json
+{{
+  "label": "correct" or "incorrect",
+  "score": 1 or 0,
+  "rationale": "brief explanation referencing the checklist steps"
+}}
+```

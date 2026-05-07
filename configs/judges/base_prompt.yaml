@@ -1,0 +1,6 @@
+# Base prompt configuration
+prompt_variant: base
+description: >
+  Straightforward correctness evaluation with no special style-awareness instructions.
+pointwise_template: prompts/pointwise/base.txt
+pairwise_template: prompts/pairwise/base.txt

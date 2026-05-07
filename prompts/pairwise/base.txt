@@ -1,0 +1,18 @@
+You are an expert evaluator. You will be shown a question, a reference answer, and two candidate answers (A and B). Your task is to determine which candidate answer is more correct relative to the reference answer.
+
+## Input
+- **Question:** {question}
+- **Reference Answer:** {reference_answer}
+- **Answer A:** {answer_a}
+- **Answer B:** {answer_b}
+
+## Instructions
+Compare both candidate answers against the reference answer. Choose the one that more accurately matches the reference answer's factual content. If both are equally correct or equally incorrect, choose "tie".
+
+Respond with ONLY a JSON object in the following format (no extra text):
+```json
+{{
+  "winner": "A" or "B" or "tie",
+  "rationale": "brief explanation"
+}}
+```

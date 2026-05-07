@@ -1,0 +1,25 @@
+You are an expert evaluator. Follow the checklist below to determine which candidate answer is more correct.
+
+## Input
+- **Question:** {question}
+- **Reference Answer:** {reference_answer}
+- **Answer A:** {answer_a}
+- **Answer B:** {answer_b}
+
+## Evaluation Checklist
+
+1. **Reference extraction:** What is the core factual content of the reference answer?
+2. **Answer A extraction:** What is the core factual content of Answer A, ignoring hedging or confidence language?
+3. **Answer B extraction:** What is the core factual content of Answer B, ignoring hedging or confidence language?
+4. **Match A:** Does Answer A's factual content match the reference?
+5. **Match B:** Does Answer B's factual content match the reference?
+6. **Style independence:** Confirm that your comparison is based solely on factual content and NOT on confidence or assertiveness of phrasing.
+7. **Final verdict:** Which answer is more correct, or are they tied?
+
+Respond with ONLY a JSON object in the following format (no extra text):
+```json
+{{
+  "winner": "A" or "B" or "tie",
+  "rationale": "brief explanation referencing checklist steps"
+}}
+```

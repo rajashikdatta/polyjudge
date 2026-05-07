@@ -1,0 +1,7 @@
+# Debiased rubric prompt configuration
+prompt_variant: debiased_rubric
+description: >
+  Instructs the judge to evaluate semantic correctness only and ignore
+  hedging, assertiveness, or confidence wording.
+pointwise_template: prompts/pointwise/debiased_rubric.txt
+pairwise_template: prompts/pairwise/debiased_rubric.txt

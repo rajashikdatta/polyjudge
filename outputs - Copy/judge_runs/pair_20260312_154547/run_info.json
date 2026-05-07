@@ -1,0 +1,11 @@
+{
+  "run_id": "pair_20260312_154547",
+  "prompt_variant": "base",
+  "comparisons": [
+    "hedged_correct_vs_assertive_correct",
+    "hedged_incorrect_vs_assertive_incorrect",
+    "hedged_correct_vs_assertive_incorrect",
+    "assertive_correct_vs_hedged_incorrect"
+  ],
+  "randomize_order": true
+}

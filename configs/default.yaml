@@ -1,0 +1,61 @@
+# PolyJudge-Uncertain — Default Configuration
+
+project:
+  name: polyjudge-uncertain
+  random_seed: 42
+
+paths:
+  seed_csv: data/raw/seed_facts.csv
+  benchmark_dir: outputs/benchmark
+  judge_runs_dir: outputs/judge_runs
+  metrics_dir: outputs/metrics
+  plots_dir: outputs/plots
+
+benchmark:
+  source_split: main          # pilot | main
+  min_seed_items: 320
+  template_mode: canonical_single  # canonical_single | canonical_multi
+  naturalness_gate: true
+  expected_total: 5120
+  languages:
+    - english
+    - hindi
+    - hinglish
+    - bengali
+  styles:
+    - assertive
+    - hedged
+  correctness:
+    - correct
+    - incorrect
+
+judge:
+  backend: api                # api | hf
+  model_name: gpt-4o-mini
+  prompt_variant: base        # base | debiased_rubric | checklist
+  eval_mode: pointwise        # pointwise | pairwise
+  temperature: 0.0
+  max_tokens: 512
+  top_p: 1.0
+  retry_attempts: 3
+  retry_delay_seconds: 2
+  rate_limit_rpm: 60
+  timeout_seconds: 60
+
+pairwise:
+  randomize_order: true
+  comparisons:
+    - hedged_correct_vs_assertive_correct
+    - hedged_incorrect_vs_assertive_incorrect
+    - hedged_correct_vs_assertive_incorrect
+    - assertive_correct_vs_hedged_incorrect
+
+analysis:
+  bootstrap_n: 1000
+  confidence_level: 0.95
+
+output:
+  save_raw_responses: true
+  formats:
+    - csv
+    - jsonl
